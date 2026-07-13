@@ -1,15 +1,18 @@
 <!DOCTYPE html>
 <html lang="zh-TW">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>🍁 楓之谷：最初的感動 (完整視覺版)</title>
+    <title>🍁 楓之谷：最初的感動 (高效補給爆發版)</title>
     <style>
-        /* 全域樣式 */
+        /* 全域樣式 - 輕盈、粉嫩可愛的氛圍 */
         body {
-            background-color: #1a1a1a;
-            color: #ffffff;
-            font-family: 'Courier New', Courier, monospace, "Microsoft JhengHei";
+            background-color: #f0f7f6;
+            /* 輕軟的微綠淡灰底 */
+            color: #4a5553;
+            /* 溫柔的深灰字，不生硬 */
+            font-family: \"PingFang TC\", \"Heiti TC\", \"Microsoft JhengHei\", sans-serif;
             display: flex;
             justify-content: center;
             align-items: center;
@@ -20,212 +23,483 @@
             overflow: hidden;
         }
 
-        /* 遊戲主視窗 */
+        /* 遊戲主視窗 - 蒂芬妮綠與軟萌白底 */
         .game-container {
             width: 100%;
-            max-width: 650px;
-            background-color: #2c251e;
-            border: 4px solid #b59265;
-            border-radius: 8px;
+            max-width: 750px;
+            background-color: #ffffff;
+            border: 5px solid #a3e4db;
+            /* 溫柔的蒂芬妮綠邊框 */
+            border-radius: 24px;
+            /* 超圓潤軟萌的大圓角 */
             padding: 20px;
-            box-shadow: 0 0 20px rgba(0, 0, 0, 0.8);
+            box-shadow: 0 12px 32px rgba(163, 228, 219, 0.3);
+            /* 帶有蒂芬妮綠的夢幻陰影 */
             display: flex;
             flex-direction: column;
             height: 95vh;
-            max-height: 800px;
-            position: relative; /* 讓升級特效可以絕對定位 */
+            max-height: 850px;
+            position: relative;
         }
 
+        /* 標題列 */
         .header {
             text-align: center;
-            border-bottom: 2px solid #b59265;
-            padding-bottom: 10px;
+            border-bottom: 3px dashed #cbd5e1;
+            /* 可愛的可撕線感 */
+            padding-bottom: 12px;
             margin-bottom: 15px;
-            color: #f3cd7b;
-            font-size: 1.3rem;
+            color: #1abc9c;
+            /* 活力青綠色 */
+            font-size: 1.4rem;
             font-weight: bold;
+            letter-spacing: 1px;
         }
 
-        /* 狀態欄 */
+        /* 狀態欄 - 馬卡龍綠漸層 */
         .status-panel {
-            background-color: #1a1510;
-            border: 2px solid #5a4530;
-            padding: 12px;
-            border-radius: 5px;
+            background: linear-gradient(135deg, #e8f8f5 0%, #e6f7f4 100%);
+            border: 2px solid #b2eae2;
+            padding: 15px;
+            border-radius: 16px;
             margin-bottom: 12px;
             font-size: 0.95rem;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.02);
         }
+
         .status-row {
             display: flex;
             justify-content: space-between;
-            margin-bottom: 5px;
+            margin-bottom: 6px;
         }
-        .highlight { color: #f3cd7b; font-weight: bold; }
 
-        /* 經驗值條 */
+        .highlight {
+            color: #16a085;
+            font-weight: bold;
+        }
+
+        /* 經驗值條 - 軟綿綿果凍感 */
         .exp-container {
-            background-color: #332211;
-            border: 1px solid #775533;
-            height: 15px;
-            border-radius: 3px;
+            background-color: #eaeded;
+            border: 1px solid #d5dbdb;
+            height: 18px;
+            border-radius: 20px;
             overflow: hidden;
-            margin-top: 5px;
+            margin-top: 8px;
             position: relative;
         }
+
         .exp-bar {
-            background-color: #4bca4b;
+            background: linear-gradient(to right, #2ecc71, #27ae60);
+            /* 活力青草綠 */
             height: 100%;
             width: 0%;
-            transition: width 0.3s;
+            transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 20px;
         }
+
         .exp-text {
             position: absolute;
             width: 100%;
             text-align: center;
-            font-size: 10px;
-            line-height: 15px;
+            font-size: 11px;
+            line-height: 18px;
             color: #fff;
             font-weight: bold;
             top: 0;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
         }
 
-        /* 🎬 新增：怪物與地圖舞台區塊 */
+        /* 舞台區塊 - 更加明亮活潑 */
         .stage-view {
-            background: linear-gradient(to bottom, #87ceeb 60%, #5c8a32 40%);
-            border: 3px solid #423325;
-            border-radius: 6px;
-            height: 150px;
+            background: linear-gradient(to bottom, #caefff 60%, #9be2a2 40%);
+            /* 糖果色天空與草地 */
+            border: 3px solid #b2eae2;
+            border-radius: 16px;
+            height: 140px;
             margin-bottom: 12px;
             display: flex;
             justify-content: center;
             align-items: center;
             position: relative;
-            box-shadow: inset 0 0 20px rgba(0,0,0,0.4);
-        }
-        .monster-sprite {
-            max-height: 100px;
-            max-width: 130px;
-            object-fit: contain;
-            filter: drop-shadow(2px 4px 4px rgba(0,0,0,0.3));
-            animation: bounce 0.6s infinite alternate; /* 讓怪物微微跳動更生動 */
-        }
-        @keyframes bounce {
-            from { transform: translateY(0); }
-            to { transform: translateY(-6px); }
+            box-shadow: inset 0 4px 10px rgba(0, 0, 0, 0.05);
         }
 
-        /* 🎬 新增：經典 LEVEL UP 升級特效遮罩 */
+        .monster-sprite {
+            max-height: 90px;
+            max-width: 130px;
+            object-fit: contain;
+            filter: drop-shadow(2px 4px 6px rgba(0, 0, 0, 0.15));
+            animation: bounce 0.6s infinite alternate;
+        }
+
+        @keyframes bounce {
+            from {
+                transform: translateY(0);
+            }
+
+            to {
+                transform: translateY(-8px);
+            }
+        }
+
+        /* 創角畫面專用的角色頭像樣式 */
+        .preview-avatar-container {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 4px solid #ffb8b8;
+            /* 粉嫩角色框 */
+            box-shadow: 0 6px 16px rgba(255, 184, 184, 0.4);
+            overflow: hidden;
+            background-color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: preview-bounce 0.8s infinite alternate ease-in-out;
+        }
+
+        .preview-avatar {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            /* 完美自動裁切，隱藏多餘邊緣 */
+        }
+
+        @keyframes preview-bounce {
+            from {
+                transform: translateY(0);
+            }
+
+            to {
+                transform: translateY(-5px);
+            }
+        }
+
+        /* 大框特效遮罩 - 偏向夢幻少女風 */
         .lvl-up-overlay {
             position: absolute;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background-color: rgba(255, 215, 0, 0.15);
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(163, 228, 219, 0.2);
             display: none;
             justify-content: center;
             align-items: center;
             z-index: 999;
-            pointer-events: none; /* 防止特效擋住按鈕點擊 */
-            border-radius: 4px;
+            pointer-events: none;
+            border-radius: 24px;
             animation: flash 0.3s ease-in-out 2;
         }
+
         .lvl-up-box {
             text-align: center;
-            background: rgba(0, 0, 0, 0.85);
-            border: 4px solid #ffd700;
-            padding: 20px 40px;
-            border-radius: 10px;
-            box-shadow: 0 0 30px #ffd700;
+            background: rgba(255, 255, 255, 0.95);
+            border: 4px solid #1abc9c;
+            padding: 25px 45px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(26, 188, 156, 0.4);
             transform: scale(0.5);
             animation: popup 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
         }
+
+        .adv-border {
+            border-color: #ff9ff3 !important;
+            box-shadow: 0 10px 30px rgba(255, 159, 243, 0.5) !important;
+        }
+
+        .adv-border .lvl-up-text {
+            color: #ff9ff3 !important;
+            text-shadow: 2px 2px 0px #fff, 4px 4px 0px #feca57 !important;
+        }
+
+        .boss-border {
+            border-color: #ff6b6b !important;
+            box-shadow: 0 10px 30px rgba(255, 107, 107, 0.5) !important;
+        }
+
+        .boss-border .lvl-up-text {
+            color: #ff6b6b !important;
+            text-shadow: 2px 2px 0px #fff, 4px 4px 0px #feca57 !important;
+        }
+
+        .grad-border {
+            border-color: #feca57 !important;
+            box-shadow: 0 10px 40px rgba(254, 202, 87, 0.6) !important;
+        }
+
+        .grad-border .lvl-up-text {
+            color: #feca57 !important;
+            text-shadow: 2px 2px 0px #fff, 4px 4px 0px #ff6b6b !important;
+        }
+
         .lvl-up-text {
-            font-size: 3rem;
+            font-size: 2.8rem;
             font-weight: 900;
-            color: #ffd700;
-            text-shadow: 0 0 10px #ffaa00, 3px 3px 0px #000;
-            letter-spacing: 4px;
+            color: #1abc9c;
+            text-shadow: 2px 2px 0px #fff, 4px 4px 0px #a3e4db;
+            letter-spacing: 2px;
             margin: 0;
             font-family: 'Arial Black', Impact, sans-serif;
         }
+
         .lvl-up-sub {
-            color: #fff;
+            color: #576574;
             font-size: 1.2rem;
             margin-top: 10px;
-            text-shadow: 1px 1px 2px #000;
-        }
-        @keyframes flash {
-            0%, 100% { background-color: rgba(255, 215, 0, 0.0); }
-            50% { background-color: rgba(255, 215, 0, 0.3); }
-        }
-        @keyframes popup {
-            to { transform: scale(1); }
+            font-weight: bold;
         }
 
-        /* 日誌面板 */
+        @keyframes flash {
+
+            0%,
+            100% {
+                background-color: rgba(26, 188, 156, 0.0);
+            }
+
+            50% {
+                background-color: rgba(26, 188, 156, 0.2);
+            }
+        }
+
+        @keyframes popup {
+            to {
+                transform: scale(1);
+            }
+        }
+
+        /* 日誌面板 - 乾淨白淨的底色 */
         .log-panel {
             flex: 1;
-            background-color: #0d0a08;
-            border: 2px solid #423325;
+            background-color: #fafbfc;
+            border: 2px solid #e2e8f0;
             padding: 15px;
-            border-radius: 5px;
+            border-radius: 16px;
             overflow-y: auto;
             margin-bottom: 12px;
             font-size: 0.9rem;
-            line-height: 1.5;
+            line-height: 1.6;
         }
-        .log-entry { margin-bottom: 6px; white-space: pre-wrap; }
-        .log-system { color: #8cc6ff; }
-        .log-damage { color: #ff6b6b; font-weight: bold; }
-        .log-reward { color: #ffeb3b; }
-        .log-advance { color: #e040fb; font-weight: bold; }
+
+        .log-panel::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .log-panel::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+
+        .log-entry {
+            margin-bottom: 6px;
+            white-space: pre-wrap;
+            font-weight: 500;
+        }
+
+        .log-system {
+            color: #2980b9;
+        }
+
+        .log-damage {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+
+        .log-reward {
+            color: #d35400;
+            font-weight: bold;
+        }
+
+        .log-advance {
+            color: #9b59b6;
+            font-weight: bold;
+        }
+
+        .log-merchant {
+            color: #16a085;
+            font-weight: bold;
+        }
+
+        .log-fail {
+            color: #e67e22;
+            font-weight: bold;
+        }
+
+        .log-boss {
+            color: #c0392b;
+            font-weight: bold;
+        }
 
         /* 操作按鈕區 */
-        .action-panel { display: flex; flex-direction: column; gap: 10px; }
-        .btn-group { display: flex; gap: 10px; }
+        .action-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        /* 按鈕基礎樣式 - 果凍感圓潤按鈕 */
         button {
             flex: 1;
-            background: linear-gradient(to bottom, #d4af37, #aa7c11);
-            border: 2px solid #5a4008;
+            min-width: 120px;
+            background: linear-gradient(to bottom, #5bedde, #1abc9c);
+            /* 經典蒂芬妮綠漸層 */
+            border: none;
             color: #fff;
-            padding: 12px;
-            font-size: 1rem;
+            padding: 12px 10px;
+            font-size: 0.95rem;
             font-weight: bold;
             cursor: pointer;
-            border-radius: 4px;
-            text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+            border-radius: 14px;
+            box-shadow: 0 4px 6px rgba(26, 188, 156, 0.2);
+            transition: all 0.2s ease;
+            white-space: nowrap;
+            text-align: center;
         }
-        button:hover { background: linear-gradient(to bottom, #ebd168, #c59625); }
-        button:active { background: #aa7c11; }
-        button:disabled { background: #444; border-color: #222; color: #888; cursor: not-allowed; }
 
-        /* 暱稱輸入畫面 */
-        #start-screen { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; gap: 20px; }
-        input[type="text"] { padding: 10px; font-size: 1rem; border-radius: 4px; border: 2px solid #b59265; background-color: #1a1510; color: #fff; text-align: center; width: 200px; }
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(26, 188, 156, 0.3);
+            background: linear-gradient(to bottom, #6df1e3, #22cfad);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        button:disabled {
+            background: #e2e8f0 !important;
+            border-color: transparent !important;
+            color: #94a3b8 !important;
+            cursor: not-allowed;
+            background-image: none !important;
+            box-shadow: none !important;
+            transform: none !important;
+        }
+
+        .btn-merchant {
+            background: linear-gradient(to bottom, #81ecec, #00cec9);
+        }
+
+        .btn-merchant:hover {
+            background: linear-gradient(to bottom, #95f1f1, #00dfda);
+        }
+
+        .btn-gachapon {
+            background: linear-gradient(to bottom, #ff9ff3, #f368e0);
+        }
+
+        .btn-gachapon:hover {
+            background: linear-gradient(to bottom, #ffb4f5, #f87ce6);
+        }
+
+        .btn-upgrade {
+            background: linear-gradient(to bottom, #ffdf76, #feca57);
+            color: #4a5553;
+        }
+
+        .btn-upgrade:hover {
+            background: linear-gradient(to bottom, #ffe691, #ffb624);
+        }
+
+        .btn-boss {
+            background: linear-gradient(to bottom, #ff8181, #ff6b6b);
+        }
+
+        .btn-boss:hover {
+            background: linear-gradient(to bottom, #ff9999, #ff5252);
+        }
+
+        .btn-party-train {
+            background: linear-gradient(to bottom, #54a0ff, #2e86de);
+        }
+
+        .btn-party-train:hover {
+            background: linear-gradient(to bottom, #70b0ff, #4196f3);
+        }
+
+        /* 藥水專用柔和橘黃漸層色 */
+        .btn-potion {
+            background: linear-gradient(to bottom, #ffb8b8, #ff7676);
+        }
+
+        .btn-potion:hover {
+            background: linear-gradient(to bottom, #ff9e9e, #ff5757);
+        }
+
+        /* 模式切換按鈕樣式 */
+        .btn-mode-select {
+            background: linear-gradient(to bottom, #a29bfe, #6c5ce7);
+        }
+
+        .btn-mode-select:hover {
+            background: linear-gradient(to bottom, #b4afff, #5b4bd6);
+        }
+
+        #start-screen {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            gap: 20px;
+        }
+
+        #start-screen h3 {
+            color: #1abc9c !important;
+            font-weight: bold;
+            margin: 5px 0;
+        }
+
+        input[type="text"] {
+            padding: 12px;
+            font-size: 1rem;
+            border-radius: 12px;
+            border: 2px solid #b2eae2;
+            background-color: #fafbfc;
+            color: #4a5553;
+            text-align: center;
+            width: 200px;
+            outline: none;
+            transition: border-color 0.2s;
+            font-weight: bold;
+        }
+
+        input[type="text"]:focus {
+            border-color: #1abc9c;
+            background-color: #fff;
+        }
     </style>
 </head>
+
 <body>
 
     <div class="game-container">
-        <!-- 升級特效外層 (預設隱藏) -->
         <div id="lvl-up-animation" class="lvl-up-overlay">
-            <div class="lvl-up-box">
-                <p class="lvl-up-text">LEVEL UP!</p>
+            <div id="lvl-up-box" class="lvl-up-box">
+                <p id="lvl-up-text" class="lvl-up-text">LEVEL UP!</p>
                 <p id="lvl-up-sub" class="lvl-up-sub">恭喜玩家升級了！</p>
             </div>
         </div>
 
         <div class="header">🍁 《楓之谷：最初的感動》</div>
-
-        <!-- 1. 暱稱輸入畫面 -->
         <div id="start-screen">
-            <h3 style="color: #f3cd7b;">請輸入你的老玩家暱稱開始冒險</h3>
-            <input type="text" id="username-input" placeholder="神選冒險者" maxlength="12">
+            <div class="preview-avatar-container">
+                <img class="preview-avatar" src="./image/Bao.webp" alt="預覽角色">
+            </div>
+            <h3>請輸入你的玩家暱稱開始冒險</h3>
+            <input type="text" id="username-input" placeholder="寶寶冒險者" maxlength="12">
             <button id="start-btn" onclick="initGame()">創立角色進入遊戲</button>
         </div>
 
-        <!-- 2. 主要遊戲核心畫面 -->
         <div id="game-screen" style="display: none; flex-direction: column; height: 100%; flex: 1; overflow: hidden;">
-            
-            <!-- 頂部狀態欄 -->
+
             <div class="status-panel">
                 <div class="status-row">
                     <div>玩家：<span id="p-name" class="highlight">-</span></div>
@@ -233,7 +507,15 @@
                 </div>
                 <div class="status-row">
                     <div>等級：<span id="p-level" class="highlight">Lv.1</span></div>
-                    <div>地圖：<span id="p-map" style="color: #64b5f6; font-weight: bold;">-</span></div>
+                    <div>地圖：<span id="p-map" style="color: #2980b9; font-weight: bold;">-</span></div>
+                </div>
+                <div class="status-row" style="border-top: 2px dashed #b2eae2; margin-top: 5px; padding-top: 5px;">
+                    <div>金幣：<span id="p-meso" style="color: #e67e22; font-weight: bold;">500,000 楓幣</span></div>
+                    <div>裝備：<span id="p-eq-level" style="color: #27ae60; font-weight: bold;">★0 (普通套裝)</span></div>
+                </div>
+                <div class="status-row" style="margin-top: 2px;">
+                    <div>🧪 HP及MP藥水：<span id="p-potions" style="color: #ff6b6b; font-weight: bold;">200 瓶</span></div>
+                    <div style="font-size: 0.8rem; color: #7f8c8d;">(單人消耗 1 瓶 / 團練消耗 5 瓶)</div>
                 </div>
                 <div class="exp-container">
                     <div id="p-exp-bar" class="exp-bar"></div>
@@ -241,69 +523,103 @@
                 </div>
             </div>
 
-            <!-- 🎬 新增：視覺舞台（顯示怪物圖片） -->
             <div class="stage-view">
                 <img id="monster-img" class="monster-sprite" src="" alt="怪物圖片">
             </div>
 
-            <!-- 文字日誌訊息顯示區 -->
             <div id="log-panel" class="log-panel"></div>
 
-            <!-- 底層動作按鈕操作區 -->
+            <div class="sub-header" style="text-align: center; padding: 10px; margin-bottom: 10px; text-shadow: 5px 5px 10px rgba(13, 136, 33, 0.1); font-size: 5; color: #33b633;">
+                選擇按鈕後想持續做該選擇可持續按空白鍵點擊該選擇(會顯示黑框)
+            </div>
+
             <div class="action-panel">
-                <div id="battle-buttons" class="btn-group">
-                    <button id="btn-attack" onclick="handleAction(1)">⚔️ 發動職業技能攻擊</button>
-                    <button onclick="handleAction(2)">🧪 喝HP及MP藥水</button>
-                </div>
-                
-                <div id="pq-buttons" class="btn-group" style="display: none;">
-                    <button onclick="handleAction('pq_clear')">👑 與隊長配合通關並擊殺BOSS</button>
-                    <button onclick="handleAction(2)">🧪 補給藥水</button>
+                <div class="btn-group">
+                    <button id="btn-merchant-gamble" class="btn-merchant" onclick="gambleMeso()" disabled>🏪 做生意
+                        (二轉Lv.30開放)</button>
+                    <button id="btn-gachapon-gamble" class="btn-gachapon" onclick="buyGachaponTickets()" disabled>🎲 轉蛋機
+                        (二轉Lv.30開放)</button>
+                    <button id="btn-upgrade-eq" class="btn-upgrade" onclick="upgradeEquipment()" disabled>🛠️
+                        衝星升級裝備</button>
                 </div>
 
-                <div id="job-advancement-buttons" class="btn-group" style="display: none; flex-wrap: wrap; gap: 8px;"></div>
+                <div id="mode-select-buttons" class="btn-group" style="display: none;">
+                    <button class="btn-mode-select" onclick="switchGameplayMode('train')">⚔️ 切換至常規練功</button>
+                    <button class="btn-mode-select" onclick="switchGameplayMode('boss')">👹 切換至突襲 BOSS</button>
+                </div>
+
+                <div id="boss-raid-buttons" class="btn-group" style="display: none;">
+                </div>
+
+                <div id="battle-buttons" class="btn-group">
+                    <button id="btn-attack" onclick="handleAction(1)">⚔️ 獨自打怪攻擊</button>
+                    <button id="btn-party-train" class="btn-party-train" onclick="handleAction('party_train')">❄️
+                        買雪效率團練</button>
+                    <button id="btn-buy-potion" class="btn-potion" onclick="handleAction(2)">🧪 補給 200 瓶HP及MP藥水</button>
+                </div>
+
+                <div id="pq-buttons" class="btn-group" style="display: none;">
+                    <button onclick="handleAction('pq_clear')">👑 與隊長配合通關並擊殺BOSS</button>
+                    <button id="btn-pq-buy-potion" class="btn-potion" onclick="handleAction(2)">🧪 補給 200
+                        瓶HP及MP藥水</button>
+                </div>
+
+                <div id="job-advancement-buttons" class="btn-group" style="display: none; flex-wrap: wrap; gap: 8px;">
+                </div>
             </div>
         </div>
     </div>
 
     <script>
-        // ==========================================
-        // 📌 核心怪物資料陣列（為你補上了精心挑選的 Wiki 怪物經典點陣圖網址）
-        // ==========================================
         const stages = [
-            {"name": "嫩寶","map_name":"楓之島-嫩寶狩獵場", "min_lv": 1, "max_lv": 2, "hp": 8, "exp": 10, "img": "https://gametsg.techbang.com/maplestory/icon/monster/0100100.gif"},
-            {"name": "藍寶","map_name":"楓之島-楓葉村西郊平原", "min_lv": 3, "max_lv": 4, "hp": 15, "exp": 15, "img": "https://gametsg.techbang.com/maplestory/icon/monster/0100101.gif"},
-            {"name": "紅寶","map_name":"楓之島-草叢狩獵場", "min_lv": 5, "max_lv": 6, "hp": 45, "exp": 20, "img": "https://gametsg.techbang.com/maplestory/icon/monster/0130000.gif"},
-            {"name": "綠水靈","map_name":"楓之島-草叢狩獵場", "min_lv": 7, "max_lv": 8, "hp": 50, "exp": 30, "img": "https://gametsg.techbang.com/maplestory/icon/monster/0210100.gif"},
-            {"name": "肥肥","map_name":"楓之島-草叢狩獵場2", "min_lv": 9, "max_lv": 10, "hp": 75, "exp": 40, "img": "https://gametsg.techbang.com/maplestory/icon/monster/0121010.gif"},
-            {"name": "菇菇寶貝","map_name":"弓箭手村-鋼之肥肥公園<3>", "min_lv": 10, "max_lv": 14, "hp": 125, "exp": 70, "img": "https://gametsg.techbang.com/maplestory/icon/monster/0121011.gif"},
-            {"name": "綠菇菇","map_name":"墮落城市北入口", "min_lv": 15, "max_lv": 19, "hp": 250, "exp": 100, "img": "https://gametsg.techbang.com/maplestory/icon/monster/0210101.gif"},
-            {"name": "刺菇菇","map_name":"魔法森林-北部森林訓練場", "min_lv": 20, "max_lv": 22, "hp": 300, "exp": 180, "img": "https://gametsg.techbang.com/maplestory/icon/monster/0223100.gif"},
-            {"name": "殭屍菇菇","map_name":"奇幻村-螞蟻洞<1>", "min_lv": 23, "max_lv": 25, "hp": 500, "exp": 240, "img": "https://gametsg.techbang.com/maplestory/icon/monster/0223110.gif"},
-            {"name": "黑肥肥","map_name":"勇士之村-黑肥肥領土", "min_lv": 26, "max_lv": 30, "hp": 515, "exp": 700, "img": "https://gametsg.techbang.com/maplestory/icon/monster/0223112.gif"},
-            {"name": "火肥肥","map_name":"勇士之村-東方岩石山<6>", "min_lv": 31, "max_lv": 34, "hp": 900, "exp": 1000, "img": "https://gametsg.techbang.com/maplestory/icon/monster/0323030.gif"},
-            {"name": "101組隊任務","map_name":"玩具城-愛奧斯塔<101樓>", "min_lv": 35, "max_lv": 50, "hp": 2300, "exp": 150000, "img": "https://gametsg.techbang.com/maplestory/icon/monster/09300027.gif"}, /* 玩偶之王 */
-            {"name": "女神組隊任務","map_name":"天空之城-女神之塔", "min_lv": 51, "max_lv": 69, "hp": 8500, "exp": 250000, "img": "https://gametsg.techbang.com/maplestory/icon/monster/09300039.gif"}, /* 精靈女神精靈 */
-            {"name": "搞怪CD","map_name":"摩登101-名人大道南部區域", "min_lv": 70, "max_lv": 94, "hp": 35000, "exp": 30000, "img": "https://gametsg.techbang.com/maplestory/icon/monster/07130400.gif"},
-            {"name": "刺鰭魚","map_name":"水世界-深海峽谷<2>", "min_lv": 95, "max_lv": 104, "hp": 85000, "exp": 90000, "img": "https://gametsg.techbang.com/maplestory/icon/monster/07130402.gif"},
-            {"name": "鯊魚","map_name":"水世界-受難船的墓地", "min_lv": 105, "max_lv": 112, "hp": 120000, "exp": 300000, "img": "https://gametsg.techbang.com/maplestory/icon/monster/08142000.gif"},
-            {"name": "藍翼龍","map_name":"神木村-藍翼龍巢穴", "min_lv": 113, "max_lv": 116, "hp": 210000, "exp": 500000, "img": "https://gametsg.techbang.com/maplestory/icon/monster/08150000.gif"},
-            {"name": "蛋龍","map_name":"神木村-遭破壞的龍之巢穴","min_lv": 117, "max_lv": 150, "hp": 850000, "exp": 1500000, "img": "https://gametsg.techbang.com/maplestory/icon/monster/08150101.gif"}
+            { "name": "嫩寶", "map_name": "楓之島-嫩寶狩獵場", "min_lv": 1, "max_lv": 2, "hp": 8, "exp": 10, "img": "https://www.artalemaplestory.com/images/monsters/snail.gif" },
+            { "name": "藍寶", "map_name": "楓之島-楓葉村西郊平原", "min_lv": 3, "max_lv": 4, "hp": 15, "exp": 15, "img": "https://www.artalemaplestory.com/images/monsters/blue-snail.gif" },
+            { "name": "紅寶", "map_name": "楓之島-草叢狩獵場", "min_lv": 5, "max_lv": 6, "hp": 45, "exp": 20, "img": "https://www.artalemaplestory.com/images/monsters/red-snail.gif" },
+            { "name": "綠水靈", "map_name": "楓之島-草叢狩獵場", "min_lv": 7, "max_lv": 8, "hp": 50, "exp": 30, "img": "https://www.artalemaplestory.com/images/monsters/slime.gif" },
+            { "name": "肥肥", "map_name": "楓之島-草叢狩獵場2", "min_lv": 9, "max_lv": 10, "hp": 75, "exp": 40, "img": "https://www.artalemaplestory.com/images/monsters/pig.gif" },
+            { "name": "菇菇寶貝", "map_name": "弓箭手村-鋼之肥肥公園<3>", "min_lv": 10, "max_lv": 14, "hp": 125, "exp": 70, "img": "https://www.artalemaplestory.com/images/monsters/orange-mushroom.gif" },
+            { "name": "綠菇菇", "map_name": "墮落城市北入口", "min_lv": 15, "max_lv": 19, "hp": 250, "exp": 100, "img": "https://www.artalemaplestory.com/images/monsters/green-mushroom.gif" },
+            { "name": "刺菇菇", "map_name": "魔法森林-北部森林訓練場", "min_lv": 20, "max_lv": 22, "hp": 300, "exp": 180, "img": "https://www.artalemaplestory.com/images/monsters/horny-mushroom.gif" },
+            { "name": "殭屍菇菇", "map_name": "奇幻村-螞蟻洞<1>", "min_lv": 23, "max_lv": 25, "hp": 500, "exp": 240, "img": "https://www.artalemaplestory.com/images/monsters/zombie-mushroom.gif" },
+            { "name": "黑肥肥", "map_name": "勇士之村-黑肥肥領土", "min_lv": 26, "max_lv": 30, "hp": 515, "exp": 700, "img": "https://www.artalemaplestory.com/images/monsters/wild-boar.gif" },
+            { "name": "火肥肥", "map_name": "勇士之村-東方岩石山<6>", "min_lv": 31, "max_lv": 34, "hp": 900, "exp": 1000, "img": "https://www.artalemaplestory.com/images/monsters/fire-boar.gif" },
+            { "name": "101組隊任務", "map_name": "玩具城-愛奧斯塔<101樓>", "min_lv": 35, "max_lv": 50, "hp": 2300, "exp": 10000, "img": "https://maple.yampiz.com/maple/custom/monster/mo_00234.png" },
+            { "name": "女神組隊任務", "map_name": "天空之城-女神之塔", "min_lv": 51, "max_lv": 61, "hp": 8500, "exp": 250000, "img": "https://maple.yampiz.com/maple/custom/npc/np_0198.png" },
+            { "name": "金勾海賊王組隊任務", "map_name": "靈藥幻境-海盜船境地", "min_lv": 62, "max_lv": 71, "hp": 35000, "exp": 900000, "img": "https://maple.yampiz.com/maple/custom/monster/mo_00340.png" },
+            { "name": "羅密慢與茱麗葉組隊任務", "map_name": "瑪迦提亞城-蒙特鳩祕密之室", "min_lv": 72, "max_lv": 81, "hp": 35000, "exp": 1500000, "img": "https://maple.yampiz.com/maple/custom/npc/np_0832.png" },
+            { "name": "搞怪CD", "map_name": "摩登101-名人大道南部區域", "min_lv": 82, "max_lv": 92, "hp": 35000, "exp": 7000000, "img": "https://www.artalemaplestory.com/images/monsters/funny-cd.gif" },
+            { "name": "刺鰭魚", "map_name": "水世界-深海峽谷<2>", "min_lv": 93, "max_lv": 102, "hp": 85000, "exp": 15000000, "img": "https://www.artalemaplestory.com/images/monsters/goby.gif" },
+            { "name": "鯊魚", "map_name": "水世界-受難船的墓地", "min_lv": 103, "max_lv": 112, "hp": 120000, "exp": 20000000, "img": "https://www.artalemaplestory.com/images/monsters/shark.gif" },
+            { "name": "藍翼龍", "map_name": "神木村-藍翼龍巢穴", "min_lv": 113, "max_lv": 116, "hp": 210000, "exp": 25000000, "img": "https://www.artalemaplestory.com/images/monsters/blue-wyvern.gif" },
+            { "name": "蛋龍", "map_name": "神木村-遭破壞的龍之巢穴", "min_lv": 117, "max_lv": 200, "hp": 850000, "exp": 30000000, "img": "https://www.artalemaplestory.com/images/monsters/nest-golem.gif" }
+        ];
+
+        const bossRaids = [
+            { "name": "普通拉圖斯", "req_lv": 120, "hp": 2500000, "exp": 120000000, "meso_reward": 5000000, "img": "https://www.artalemaplestory.com/images/monsters/papulatus.gif" },
+            { "name": "殘暴炎魔", "req_lv": 135, "hp": 8000000, "exp": 350000000, "meso_reward": 15000000, "img": "https://www.artalemaplestory.com/images/monsters/zakum.gif" },
+            { "name": "困難拉圖斯", "req_lv": 145, "hp": 22000000, "exp": 900000000, "meso_reward": 35000000, "img": "https://www.artalemaplestory.com/images/monsters/papulatus-hard.gif" },
+            { "name": "闇黑龍王", "req_lv": 160, "hp": 65000000, "exp": 2500000000, "meso_reward": 80000000, "img": "https://maple.yampiz.com/maple/custom/monster/mo_00418.png" },
+            { "name": "蝴蝶精女王-艾畢奈亞", "req_lv": 170, "hp": 180000000, "exp": 8000000000, "meso_reward": 250000000, "img": "https://truth.bahamut.com.tw/s01/201310/8c197cfd923a778322d69669a14ab4cc.PNG" }
         ];
 
         let player = {
-            name: "神選冒險者",
+            name: "寶寶冒險者",
             level: 1,
             exp: 0,
             max_exp: 5,
             job: "初心者",
             main_type: "Beginner",
-            tier: 0
+            tier: 0,
+            meso: 500000,
+            eq_level: 0,
+            potions: 200,
+            top_gear_count: 0
         };
 
         let currentStageIndex = 0;
         let currentMonsterHp = 0;
         let isWaitingForJobChoice = false;
+        let currentGameplayMode = "train";
 
         function addLog(text, className = "") {
             const logPanel = document.getElementById("log-panel");
@@ -321,26 +637,39 @@
             document.getElementById("start-screen").style.display = "none";
             document.getElementById("game-screen").style.display = "flex";
 
-            addLog(`🍁 【${player.name}】帶著 [新手套裝] 在楓之島甦醒了！目標是完美轉職！`, "log-system");
-            
+            addLog(`🍁 【${player.name}】帶著初始資金 50 萬楓幣與 200 瓶 HP及MP藥水來到楓之島！`, "log-system");
+
             currentStageIndex = 0;
             loadStage();
         }
 
         function loadStage() {
-            if (currentStageIndex >= stages.length) {
+            if (player.level >= 200) {
                 addLog("\n==================================================================", "log-reward");
-                addLog(`🏆 終極大畢業！ 恭喜【${player.name}】太不可思議啦！`, "log-reward");
+                addLog(`🏆 榮耀巔峰！ 恭喜【${player.name}】成功達成 Lv.200 終極大畢業！`, "log-reward");
                 addLog("==================================================================", "log-reward");
+                hideAllActionGroups();
+                document.getElementById("mode-select-buttons").style.display = "none";
+                document.getElementById("monster-img").style.display = "none";
+                triggerSpecialAnimation("GRAND GRADUATION!", `恭喜 ${player.name} 登頂 Lv.200 尊爵極致境界！`, "grad-border", 8000);
+                return;
+            }
+
+            if (player.level >= 120 && currentGameplayMode === "boss") {
                 document.getElementById("battle-buttons").style.display = "none";
                 document.getElementById("pq-buttons").style.display = "none";
-                document.getElementById("monster-img").style.display = "none";
+                document.getElementById("boss-raid-buttons").style.display = "flex";
+                document.getElementById("mode-select-buttons").style.display = "flex";
                 return;
+            }
+
+            if (currentStageIndex >= stages.length) {
+                currentStageIndex = stages.length - 1;
             }
 
             let stage = stages[currentStageIndex];
 
-            if (player.level > stage.max_lv) {
+            if (player.level > stage.max_lv && currentStageIndex < stages.length - 1) {
                 addLog(`\n🚀 【系統】Lv.${player.level} 已超越該區間，前往下一張經典地圖！`, "log-system");
                 currentStageIndex++;
                 loadStage();
@@ -350,7 +679,6 @@
             currentMonsterHp = stage.hp;
             updateUI();
 
-            // 🎯 同步切換舞台區的怪物圖片
             const mImg = document.getElementById("monster-img");
             mImg.src = stage.img;
 
@@ -358,166 +686,458 @@
             if (isPartyQuest) {
                 document.getElementById("battle-buttons").style.display = "none";
                 document.getElementById("pq-buttons").style.display = "flex";
+                document.getElementById("boss-raid-buttons").style.display = "none";
                 addLog(`\n隊長裂痕 ✈️  [當前挑戰：${stage.map_name} (Lv.${stage.min_lv} - ${stage.max_lv})]`, "log-system");
-                addLog(`👤 【${player.name}】 Lv.${player.level} (${player.job})`, "log-system");
-                addLog(`🧩 正在與隊友進行任務解謎，並準備迎戰遠古BOSS！`, "log-system");
             } else {
                 document.getElementById("battle-buttons").style.display = "flex";
                 document.getElementById("pq-buttons").style.display = "none";
+                document.getElementById("boss-raid-buttons").style.display = "none";
                 addLog(`\n🗺️  [當前地圖：${stage.map_name} (Lv.${stage.min_lv} - ${stage.max_lv})]`, "log-system");
                 addLog(`🎯 遭遇野生目標：【${stage.name}】 (HP: ${stage.hp})`, "log-system");
             }
+
+            if (player.level >= 120) {
+                document.getElementById("mode-select-buttons").style.display = "flex";
+            }
+        }
+
+        function switchGameplayMode(mode) {
+            currentGameplayMode = mode;
+            if (mode === "train") {
+                addLog(`\n⚔️ 已切換為【常規練功模式】，開始尋找當前等級地圖小怪...`, "log-system");
+            } else {
+                addLog(`\n👹 已切換為【突襲 BOSS 模式】，請選擇想要遠征挑戰的強大首領！`, "log-boss");
+            }
+            loadStage();
+            updateUI();
+        }
+
+        // 修改：經商賺錢機率改成 60%，且資產過高時有机率慘賠目前總金額的 50%
+        function gambleMeso() {
+            if (isWaitingForJobChoice) return;
+            if (player.tier < 2) return;
+            if (player.meso < 500000) return;
+
+            let rate = Math.random();
+            if (rate <= 0.60) { // 機率改為 60% 獲利
+                // 檢查是否錢赚太多（大於等於 1 億），如果達到則有 25% 機率觸發大破財事件
+                if (player.meso >= 100000000 && Math.random() <= 0.25) {
+                    let loseHalf = Math.floor(player.meso * 0.5);
+                    player.meso -= loseHalf;
+                    addLog(`🚨💥【樹大招風】你賺了太多錢引起注意！被同行惡性攻擊，慘賠了目前總金額的 50% (-$${loseHalf.toLocaleString()} 楓幣)！！`, "log-fail");
+                    triggerSpecialAnimation("市場巨幅暴跌！", `樹大招風！資產一次縮水 50%！`, "boss-border", 3000);
+                } else {
+                    let win = (Math.floor(Math.random() * 71) + 30) * 10000;
+                    player.meso += win;
+                    addLog(`💰💰【大發利市】成功低買高賣炒作卷軸，大賺了 +$${win.toLocaleString()} 楓幣！`, "log-merchant");
+                }
+            } else { // 40% 機率虧損
+                let lose = (Math.floor(Math.random() * 21) + 30) * 10000;
+                player.meso -= lose;
+                if (player.meso < 0) player.meso = 0;
+                addLog(`📉【經商失利】市場行情暴跌！囤積的武器嚴重滯銷，慘賠了 -$${lose.toLocaleString()} 楓幣！`, "log-fail");
+            }
+            updateUI();
+        }
+
+        function buyGachaponTickets() {
+            if (isWaitingForJobChoice) return;
+            if (player.tier < 2) return;
+            if (player.meso < 5000000) return;
+
+            player.meso -= 5000000;
+            addLog(`🎰【轉蛋啟動】消耗 500,0000 楓幣購買了 10 張轉蛋券！「寶寶轉蛋機」開始運作...`, "log-system");
+
+            let rate = Math.random();
+            if (rate <= 0.30) {
+                let scrollCount = Math.floor(Math.random() * 2) + 1;
+                let totalProfit = 0;
+                let details = [];
+
+                for (let i = 0; i < scrollCount; i++) {
+                    let scrollValue = Math.floor(Math.random() * (200000000 - 50000000 + 1)) + 50000000;
+                    totalProfit += scrollValue;
+                    details.push(`【神級武器攻擊力30%詛咒卷軸】(轉賣獲利 +$${scrollValue.toLocaleString()} 楓幣)`);
+                }
+
+                player.meso += totalProfit;
+                addLog(`🎉🌟【歐氣爆棚！】轉蛋機射出耀眼金光！你獲得了超稀有頂級30%詛咒卷軸！`, "log-merchant");
+                details.forEach(d => addLog(`   👉 ${d}`, "log-reward"));
+                triggerSpecialAnimation("轉蛋手氣大爆發！", `抽中頂級30%詛咒卷軸，直接暴賺 ${(totalProfit / 1000000).toFixed(1)} 百萬！`, "grad-border", 2500);
+            } else {
+                addLog(`😭💥【血本無歸】轉蛋券全部轉到了「垃圾椅子及爛卷軸」...投入的 500 萬全賠光！`, "log-fail");
+            }
+            updateUI();
+        }
+
+        function getUpgradeCost() {
+            let nextLevel = player.eq_level + 1;
+            let baseCost = nextLevel * 1000000;
+
+            if (nextLevel <= 10) {
+                return baseCost;
+            } else if (nextLevel <= 20) {
+                return baseCost * 2;
+            } else {
+                return baseCost * 4;
+            }
+        }
+
+        function upgradeEquipment() {
+            if (player.eq_level >= 30) {
+                addLog(`🌟 裝備已達到最高星級【★30 終極神話神裝】！`, "log-advance");
+                return;
+            }
+
+            let cost = getUpgradeCost();
+            if (player.meso < cost) return;
+
+            player.meso -= cost;
+
+            if (Math.random() < 0.70) {
+                player.eq_level++;
+                addLog(`⚡⚡ 衝卷成功 (成功率 70%)！成功消耗 ${cost.toLocaleString()} 楓幣，裝備晉升至 ★${player.eq_level}！`, "log-advance");
+                triggerSpecialAnimation("卷軸衝星成功！", `裝備星級提升至 ★${player.eq_level}，打怪收益全面飆升！`);
+            } else {
+                addLog(`💥💥 衝卷失敗 (失敗率 30%)！消耗了 ${cost.toLocaleString()} 楓幣，發出滋滋的黑煙...`, "log-fail");
+                triggerSpecialAnimation("衝星失敗...", `真可惜！30% 失敗率這次被你碰到了。`, "adv-border");
+            }
+
+            updateUI();
+        }
+
+        function handleBossDrops(rarity, gearName) {
+            addLog(`🎁🎁【幸運掉落】BOSS 倒地發光！你幸運獲得了 [${rarity}]："${gearName}"！`, "log-advance");
+
+            if (rarity === "特級寶物裝備") {
+                player.meso += 60000000;
+                addLog(`💰 自動將特級裝備出售，獲得高達 +60,000,000 楓幣！`, "log-reward");
+            }
+            else if (rarity === "頂級寶物裝備") {
+                player.top_gear_count++;
+                addLog(`⭐ 目前累積擁有的頂級寶物裝備數量：${player.top_gear_count} 個`, "log-system");
+
+                if (player.top_gear_count >= 2) {
+                    player.top_gear_count -= 2;
+                    let choice = confirm(`🎉 恭喜！你已集齊 2 個頂級寶物裝備！\n\n【確定】按鈕：換取一次「免費衝星升級裝備」機會（100%成功且不耗金幣）\n【取消】按鈕：直接將這 2 個頂級裝備賣掉（共換取 4 億楓幣）`);
+
+                    if (choice) {
+                        if (player.eq_level >= 30) {
+                            addLog(`🌟 裝備已達滿星，無法繼續免費衝星！自動退還 4 億楓幣！`, "log-advance");
+                            player.meso += 400000000;
+                        } else {
+                            player.eq_level++;
+                            addLog(`⚡⚡【神之右手】觸發集齊獎勵！免費且 100% 成功將裝備衝星提升至 ★${player.eq_level}！`, "log-advance");
+                            triggerSpecialAnimation("免費衝星成功！", `消耗2個頂級寶物，裝備無消耗升級至 ★${player.eq_level}！`, "grad-border", 3000);
+                        }
+                    } else {
+                        player.meso += 400000000;
+                        addLog(`💰 你選擇將寶物換錢：2 個頂級裝備成功售出，獲得高達 +400,000,000 楓幣！`, "log-reward");
+                    }
+                } else {
+                    let sellChoice = confirm(`你獲得了頂級裝備【${gearName}】！\n\n【確定】：留在背包（集滿2個可免費衝星）\n【取消】：直接將這1個頂級裝備賣掉換取 2 億楓幣`);
+                    if (!sellChoice) {
+                        player.top_gear_count--;
+                        player.meso += 200000000;
+                        addLog(`💰 單獨售出 1 個頂級裝備，獲得高達 +200,000,000 楓幣！`, "log-reward");
+                    } else {
+                        addLog(`🎒 頂級裝備【${gearName}】已收入背包，期待湊滿第二個觸發神效！`, "log-system");
+                    }
+                }
+            }
+            else if (rarity === "超級寶物裝備") {
+                let superChoice = confirm(`😱 天啊！天亮了！你竟然打到了傳說中的超級裝備【${gearName}】！\n\n【確定】：直接升等一級裝備（100%成功直升星級）\n【取消】：將超級裝備賣掉換取 6 億天價楓幣！`);
+
+                if (superChoice) {
+                    if (player.eq_level >= 30) {
+                        addLog(`🌟 裝備已達滿星，無法繼續升級！自動換取 6 億楓幣！`, "log-advance");
+                        player.meso += 600000000;
+                    } else {
+                        player.eq_level++;
+                        addLog(`⚡⚡【神裝降臨】消耗超級裝備！裝備強行直升一級，提升至 ★${player.eq_level}！`, "log-advance");
+                        triggerSpecialAnimation("超級神裝直接升級！", `裝備星級被超級裝備神能灌注，直升至 ★${player.eq_level}！`, "grad-border", 3500);
+                    }
+                } else {
+                    player.meso += 600000000;
+                    addLog(`💰💰💰【一夕暴富】成功將超級裝備兜售給土豪，狂賺天價 +600,000,000 楓幣！！`, "log-reward");
+                }
+            }
+        }
+
+        function raidBoss(bossName) {
+            if (isWaitingForJobChoice) return;
+            let boss = bossRaids.find(b => b.name === bossName);
+            if (!boss || player.level < boss.req_lv) return;
+
+            if (player.potions < 1) {
+                addLog(`❌ 藥水不足！遠征 BOSS 需要消耗 1 瓶HP及MP藥水來維持狀態！`, "log-fail");
+                return;
+            }
+            player.potions -= 1;
+
+            const mImg = document.getElementById("monster-img");
+            mImg.src = boss.img;
+
+            addLog(`\n🚨【組隊突襲】消耗 1 瓶藥水，進入遠征副本迎戰【${boss.name}】！`, "log-boss");
+
+            let sName = getSkillName();
+            let playerDmg = boss.hp + Math.floor(Math.random() * 500000);
+
+            addLog(`💥 [${player.job} · ${sName}]！全隊神技爆發轟出 ${playerDmg.toLocaleString()} 點超狂傷害！`, "log-damage");
+            addLog(`🎉 完美獵殺！【${boss.name}】被聯手擊殺成功！`, "log-reward");
+
+            let goldMultiplier = 1.0 + (player.eq_level * 0.2);
+            let finalMeso = Math.floor(boss.meso_reward * goldMultiplier);
+            player.meso += finalMeso;
+
+            addLog(`💰 領取遠征隊基礎金幣寶箱：獲得 +${finalMeso.toLocaleString()} 楓幣！`, "log-reward");
+            triggerSpecialAnimation("BOSS 突襲成功！", `成功聯手擊殺【${boss.name}】！`, "boss-border", 3000);
+
+            let dropRoll = Math.random() * 100;
+
+            if (boss.name === "普通拉圖斯") {
+                if (dropRoll < 10) {
+                    handleBossDrops("頂級寶物裝備", "異界靈魂");
+                } else if (dropRoll < 30) {
+                    handleBossDrops("頂級寶物裝備", "發條鐘");
+                } else if (dropRoll < 60) {
+                    handleBossDrops("特級寶物裝備", "拉圖斯腰帶");
+                }
+            }
+            else if (boss.name === "殘暴炎魔") {
+                if (dropRoll < 30) {
+                    handleBossDrops("特級寶物裝備", "殘暴炎魔頭盔");
+                } else if (dropRoll < 40) {
+                    handleBossDrops("頂級寶物裝備", "炎魔戒指寶箱");
+                }
+            }
+            else if (boss.name === "困難拉圖斯") {
+                if (dropRoll < 10) {
+                    handleBossDrops("超級寶物裝備", "困拉寶箱");
+                } else if (dropRoll < 20) {
+                    handleBossDrops("頂級寶物裝備", "拉圖斯的印記");
+                }
+            }
+            else if (boss.name === "蝴蝶精女王-艾畢奈亞") {
+                if (dropRoll < 10) {
+                    handleBossDrops("超級寶物裝備", "艾畢奈亞飾品箱");
+                }
+            }
+
+            gainExp(boss.exp);
         }
 
         function getAttackDamage(monsterHp) {
-            if (player.tier === 0) {
-                return 40 + Math.floor(Math.random() * 7) - 3;
-            }
+            if (player.tier === 0) return 40 + Math.floor(Math.random() * 7) - 3;
             return monsterHp + 50 + Math.floor(Math.random() * 250);
+        }
+
+        function awardMonsterMeso(stage, totalDefeated) {
+            let baseMin = (currentStageIndex + 1) * 15;
+            let baseMax = (currentStageIndex + 1) * 45;
+            if (stage.name.includes("組隊")) { baseMin *= 8; baseMax *= 12; }
+
+            let totalEarned = 0;
+            let hitCritical = false;
+            let goldMultiplier = 1.0 + (player.eq_level * 0.2);
+            let luckyChance = 0.05 + (player.eq_level * 0.02);
+
+            for (let i = 0; i < totalDefeated; i++) {
+                let baseGold = Math.floor(Math.random() * (baseMax - baseMin + 1)) + baseMin;
+                let modifiedGold = Math.floor(baseGold * goldMultiplier);
+                if (Math.random() < luckyChance) { modifiedGold *= 5; hitCritical = true; }
+                totalEarned += modifiedGold;
+            }
+
+            player.meso += totalEarned;
+            if (hitCritical) {
+                addLog(`✨✨【幸運暴擊！】楓幣大噴發！狂賺 +${totalEarned.toLocaleString()} 楓幣！`, "log-reward");
+            } else {
+                addLog(`💰 獲得了 +${totalEarned.toLocaleString()} 楓幣。`, "log-reward");
+            }
         }
 
         function getSkillName() {
             if (player.tier === 0) return "嫩寶投擲術";
             if (player.tier === 1) {
-                const skills = {
-                    "Warrior": ["魔天一擊", "劍氣縱橫"], "Magician": ["魔力爪"], "Archer": ["斷魂箭", "二連箭"], "Thief": ["雙飛斬"], "Pirate": ["旋風斬", "雙子星攻擊"]
-                };
-                let list = skills[player.main_type] || ["普通攻擊"];
-                return list[Math.floor(Math.random() * list.length)];
+                const skills = { "Warrior": ["摩天一擊"], "Magician": ["魔力爪"], "Archer": ["二連箭"], "Thief": ["雙飛斬"] };
+                return (skills[player.main_type] || ["普通攻擊"])[0];
             }
             if (player.tier === 2) {
-                const skills2nd = {
-                    "狂戰士": ["魔天一擊", "劍氣縱橫"], "見習騎士": ["魔天一擊", "劍氣縱橫"], "槍騎兵": ["魔天一擊", "劍氣縱橫"],
-                    "巫師(火毒)": ["火焰箭", "魔力爪"], "巫師(冰雷)": ["冰錐術", "閃電雷鳴"], "僧侶": ["魔力爪", "群體治癒"],
-                    "獵人": ["炸彈箭", "二連箭"], "弩弓手": ["穿透箭", "二連箭"], "刺客": ["雙飛斬"], "俠盜": ["迴旋殺"],
-                    "打手": ["旋風斬", "迴旋肘擊"], "槍手": ["雙子星攻擊", "散射"]
-                };
-                let list = skills2nd[player.job] || ["普通攻擊"];
-                return list[Math.floor(Math.random() * list.length)];
+                const skills2nd = { "狂戰士": ["摩天一擊"], "見習騎士": ["劍氣縱橫"], "槍騎兵": ["劍氣縱橫"], "巫師(火毒)": ["火焰箭"], "巫師(冰雷)": ["閃電雷鳴"], "僧侶": ["魔力爪"], "獵人": ["炸彈箭"], "弩弓手": ["穿透箭"], "刺客": ["雙飛斬"], "俠盜": ["迴旋殺"] };
+                return (skills2nd[player.job] || ["強力打擊"])[0];
             }
             if (player.tier === 3) {
-                const skills3rd = {
-                    "十字軍": ["氣絕劍", "黑暗之劍"], "騎士": ["烈焰之劍"], "龍騎士": ["槍連擊","龍咆哮"],
-                    "魔導士(火毒)": ["致命毒霧","末日烈焰"], "魔導士(冰雷)": ["冰風暴", "冰雷合擊"], "祭司": ["聖光"],
-                    "遊俠": ["箭雨", "四連箭"], "狙擊手": ["昇龍弩", "四連箭","寒冰箭"], "暗殺者": ["影分身", "風魔手裡劍"], "神偷": ["落葉斬", "楓葉炸彈"],
-                    "格鬥家": ["衝擊波", "能量爆擊"], "神槍手": ["三連發", "火焰噴射"]
-                };
-                let list = skills3rd[player.job] || ["普通攻擊"];
-                return list[Math.floor(Math.random() * list.length)];
+                const skills3rd = { "十字軍": ["氣絕劍"], "龍騎士": ["槍連擊"], "祭司": ["聖光"], "遊俠": ["箭雨"], "狙擊手": ["昇龍弩"], "暗殺者": ["影分身"], "神偷": ["落葉斬"] };
+                return (skills3rd[player.job] || ["進階連擊"])[0];
             }
             if (player.tier === 4) {
-                const skills4th = {
-                    "英雄": ["幻影之刃", "憤怒之火"], "聖騎士": ["聖灵之劍", "極致屬性衝擊"], "黑騎士": ["黑暗復仇", "暗黑巨槍"],
-                    "大魔導士(火毒)": ["火流星", "炎靈地獄"], "大魔導士(冰雷)": ["暴風雪", "閃電連擊"], "主教": ["核爆術", "天怒"],
-                    "箭神": ["暴風神射"], "神射手": ["光速神弩"], "夜使者": ["三飛閃"], "暗影神偷": ["致命暗殺", "飛毒殺"],
-                    "拳霸": ["閃。連殺", "閃。爆破"], "槍神": ["海盜加農砲", "海鷗特戰隊"]
-                };
-                let list = skills4th[player.job] || ["普通攻擊"];
-                return list[Math.floor(Math.random() * list.length)];
+                const skills4th = { "英雄": ["幻影之刃"], "黑騎士": ["暗黑巨槍"], "聖騎士": ["極致屬性衝擊"], "主教": ["天怒"], "大魔導士(火毒)": ["火流星"], "大魔導士(冰雷)": ["暴風雪"], "箭神": ["暴風神射"], "神射手": ["暴風神射"], "夜使者": ["三飛閃"], "暗影神偷": ["致命暗殺"] };
+                return (skills4th[player.job] || ["究極神技攻擊"])[0];
             }
             return "普通攻擊";
         }
 
+        function getPotionCost() {
+            let effectiveLevel = (player.level <= 70) ? 1 : player.level;
+            let singlePackCost = 5000 + (effectiveLevel * 3000);
+            return singlePackCost * 20;
+        }
+
+        function getPartyTrainCost() {
+            if (player.level < 30) return 200000;
+            if (player.level < 70) return 800000;
+            if (player.level < 100) return 1200000;
+            return 2000000;
+        }
+
+        function getPartyTrainExpMultiplier() {
+            if (player.level < 100) {
+                return 15.0;
+            } else {
+                let bonus = (player.level - 100) * 0.5;
+                return 15.0 + bonus;
+            }
+        }
+
         function handleAction(actionCode) {
             if (isWaitingForJobChoice) return;
-
             let stage = stages[currentStageIndex];
 
             if (actionCode === 2) {
-                if (stage.name.includes("組隊")) {
-                    addLog("🧪 咕嚕咕嚕... 在待機室把水喝滿了！");
-                } else {
-                    addLog("🧪 咕嚕咕嚕... HP 和 MP 全滿了！");
+                let cost = getPotionCost();
+                if (player.meso < cost) {
+                    addLog(`❌ 金幣不足！補給 200 瓶HP及MP藥水需要 ${cost.toLocaleString()} 楓幣！`, "log-fail");
+                    return;
                 }
+                player.meso -= cost;
+                player.potions += 200;
+                addLog(`🧪 補給成功！大氣花費 ${cost.toLocaleString()} 楓幣，大批量補給了 200 瓶HP及MP藥水！`, "log-system");
+                updateUI();
                 return;
             }
 
+            let extraMonstersCount = player.eq_level * 6;
+            let totalMonstersDefeated = 1 + extraMonstersCount;
+
             if (actionCode === 1) {
+                if (player.potions < 1) {
+                    addLog(`❌ 藥水不足！無法發動技能攻擊！請先點擊按鈕補給藥水。`, "log-fail");
+                    return;
+                }
+                player.potions -= 1;
+
                 let dmg = getAttackDamage(currentMonsterHp);
                 let sName = getSkillName();
-                
-                if (player.tier === 0) {
-                    addLog(`🟢 [${sName}]！${player.name} 消耗了MP！丟出 ${dmg} 點傷害！`);
-                } else {
-                    addLog(`💥 [${player.job} · ${sName}]！轟出 ${dmg} 點致命傷害！`);
-                }
+
+                if (player.tier === 0) addLog(`🟢 [${sName}]！${player.name} 丟出 ${dmg} 點傷害！`);
+                else addLog(`💥 [${player.job} · ${sName}]！轟出 ${dmg} 點傷害！`);
 
                 currentMonsterHp -= dmg;
-                addLog(`💥 💥 一擊必殺！【${stage.name}】受到 ${dmg} 點致命傷害！`, "log-damage");
+                addLog(`💥 一擊必殺！【${stage.name}】受到 ${dmg} 點致命傷害！`, "log-damage");
 
                 if (currentMonsterHp <= 0) {
                     addLog(`💀 【${stage.name}】倒下了！`, "log-system");
-                    gainExp(stage.exp);
+                    if (player.eq_level > 0) addLog(`✨ 裝備 ★${player.eq_level} 發動：全圖秒殺周圍 ${extraMonstersCount} 隻【${stage.name}】！`, "log-merchant");
+
+                    awardMonsterMeso(stage, totalMonstersDefeated);
+                    gainExp(stage.exp * totalMonstersDefeated);
+                } else {
+                    updateUI();
                 }
             }
 
+            if (actionCode === 'party_train') {
+                let trainCost = getPartyTrainCost();
+
+                if (player.meso < trainCost) {
+                    addLog(`❌ 金幣不足！當前等級買雪效率團練需要 ${trainCost.toLocaleString()} 楓幣！`, "log-fail");
+                    return;
+                }
+                if (player.potions < 5) {
+                    addLog(`❌ 藥水不足！效率團練高強度消耗，需要至少 5 瓶HP及MP藥水！`, "log-fail");
+                    return;
+                }
+
+                player.meso -= trainCost;
+                player.potions -= 5;
+
+                let multi = getPartyTrainExpMultiplier();
+
+                addLog(`❄️ 【效率提升】花費 ${trainCost.toLocaleString()} 楓幣與 5 瓶藥水加入了「買雪效率團練」！`, "log-advance");
+                addLog(`💀 團練隊伍瞬間融化了周圍的 ${totalMonstersDefeated} 隻【${stage.name}】！ (當前獲得高達 ${multi.toFixed(1)} 倍經驗加成)`, "log-merchant");
+
+                awardMonsterMeso(stage, totalMonstersDefeated);
+                gainExp(stage.exp * totalMonstersDefeated * multi);
+            }
+
             if (actionCode === 'pq_clear') {
-                let dmg = getAttackDamage(stage.hp);
-                let sName = getSkillName();
-                addLog(`💥 [${player.job} · ${sName}]！轟出 ${dmg} 點致命傷害！`);
-                addLog(`🎉 成功通關！【${stage.map_name}】挑戰成功！`, "log-reward");
-                addLog(`🎁 獲得來自組隊任務結算發放的超高額通關經驗值獎勵！`, "log-reward");
-                gainExp(stage.exp);
+                if (player.potions < 1) {
+                    addLog(`❌ 藥水不足！無法進組通關任務！`, "log-fail");
+                    return;
+                }
+                player.potions -= 1;
+
+                addLog(`🎉 消耗 1 瓶藥水，成功與隊友配合通關！【${stage.name}】挑戰成功！`, "log-reward");
+                awardMonsterMeso(stage, totalMonstersDefeated);
+                gainExp(stage.exp * totalMonstersDefeated);
             }
         }
 
-        function triggerLevelUpAnimation() {
-            // 🎬 觸發視覺升級動畫
+        function triggerSpecialAnimation(titleText, subText, specialClass = "", duration = 1500) {
             const overlay = document.getElementById("lvl-up-animation");
-            const subText = document.getElementById("lvl-up-sub");
-            subText.innerText = `恭喜 ${player.name} 晉升至 Lv.${player.level}！`;
-            
+            const title = document.getElementById("lvl-up-text");
+            const sub = document.getElementById("lvl-up-sub");
+            const box = document.getElementById("lvl-up-box");
+
+            box.className = "lvl-up-box";
+            if (specialClass) box.classList.add(specialClass);
+
+            title.innerText = titleText;
+            sub.innerText = subText;
             overlay.style.display = "flex";
-            
-            // 1.5 秒後自動隱藏特效，回到戰鬥
+            overlay.style.opacity = "1";
+
             setTimeout(() => {
-                overlay.style.opacity = "1";
-                // 漸層淡出效果
                 let fadeEffect = setInterval(() => {
-                    if (!overlay.style.opacity) {
-                        overlay.style.opacity = "1";
-                    }
-                    if (overlay.style.opacity > 0) {
-                        overlay.style.opacity -= 0.1;
-                    } else {
-                        clearInterval(fadeEffect);
-                        overlay.style.display = "none";
-                        overlay.style.opacity = "1"; // 還原透明度
-                    }
+                    if (overlay.style.opacity > 0) overlay.style.opacity -= 0.1;
+                    else { clearInterval(fadeEffect); overlay.style.display = "none"; }
                 }, 30);
-            }, 1200);
+            }, duration);
         }
 
         function gainExp(amount) {
+            if (player.level >= 200) return;
+
+            amount = Math.floor(amount);
+
             player.exp += amount;
             addLog(`✨ 獲得 ${amount} 點經驗值！ (${player.exp}/${player.max_exp})`, "log-reward");
-            
+
             let leveledUp = false;
             while (player.exp >= player.max_exp) {
                 player.level++;
                 player.exp -= player.max_exp;
-                player.max_exp = Math.floor(player.max_exp * 1.2) + 3;
+                player.max_exp = Math.floor(player.max_exp * 1.25) + 5;
                 addLog(`🌟🌟 LEVEL UP！【${player.name}】升到了 Lv.${player.level}！ 🌟🌟`, "log-reward");
                 leveledUp = true;
+
+                if (player.level >= 200) {
+                    player.level = 200;
+                    player.exp = 0;
+                    break;
+                }
             }
 
             updateUI();
 
             if (leveledUp) {
-                triggerLevelUpAnimation(); // 播放酷炫畫面效果
+                triggerSpecialAnimation("LEVEL UP!", `恭喜 ${player.name} 晉升至 Lv.${player.level}！`);
                 checkJobAdvancement();
             }
 
             if (!isWaitingForJobChoice) {
-                let stage = stages[currentStageIndex];
-                if (player.level > stage.max_lv) {
-                    loadStage();
-                } else {
-                    currentMonsterHp = stage.hp;
-                    if (!stage.name.includes("組隊")) {
-                        addLog(`🎯 遭遇野生目標：【${stage.name}】 (HP: ${stage.hp})`, "log-system");
-                    }
-                }
+                loadStage();
             }
         }
 
@@ -525,14 +1145,14 @@
             if (player.level >= 10 && player.tier === 0) {
                 isWaitingForJobChoice = true;
                 hideAllActionGroups();
-                addLog("\n🚢 [一轉通知] 達到了 1轉 門檻！請手動選擇你的一轉職業：", "log-advance");
-                
+                document.getElementById("mode-select-buttons").style.display = "none";
+                addLog("\n🚢 [一轉通知] 達到 1轉 門檻！請選擇你的職業分支：", "log-advance");
+
                 const choices = [
-                    {text: "🔴 劍士", job: "劍士", type: "Warrior"},
-                    {text: "🟣 法師", job: "法師", type: "Magician"},
-                    {text: "🟢 弓箭手", job: "弓箭手", type: "Archer"},
-                    {text: "🔵 盜賊", job: "盜賊", type: "Thief"},
-                    {text: "🟡 海盜", job: "海盜", type: "Pirate"}
+                    { text: "🔴 劍士", job: "劍士", type: "Warrior" },
+                    { text: "🟣 法師", job: "法師", type: "Magician" },
+                    { text: "🟢 弓箭手", job: "弓箭手", type: "Archer" },
+                    { text: "🔵 盜賊", job: "盜賊", type: "Thief" }
                 ];
                 const btnGroup = document.getElementById("job-advancement-buttons");
                 btnGroup.innerHTML = "";
@@ -547,14 +1167,14 @@
             else if (player.level >= 30 && player.tier === 1) {
                 isWaitingForJobChoice = true;
                 hideAllActionGroups();
-                addLog(`\n🔥 [二轉榮耀時刻] 恭喜達到 Lv.${player.level}！請手動選擇你的二轉分支：`, "log-advance");
-                
+                document.getElementById("mode-select-buttons").style.display = "none";
+                addLog(`\n🔥 [二轉榮耀時刻] 請選擇你的二轉職業，解鎖自由市場與轉蛋機特權：`, "log-advance");
+
                 let branches = [];
-                if (player.main_type === "Warrior") branches = ["狂戰士", "槍騎兵", "見習騎士"];
+                if (player.main_type === "Warrior") branches = ["狂戰士", "見習騎士", "槍騎兵"];
                 else if (player.main_type === "Magician") branches = ["巫師(火毒)", "巫師(冰雷)", "僧侶"];
                 else if (player.main_type === "Archer") branches = ["獵人", "弩弓手"];
                 else if (player.main_type === "Thief") branches = ["刺客", "俠盜"];
-                else if (player.main_type === "Pirate") branches = ["打手", "槍手"];
 
                 const btnGroup = document.getElementById("job-advancement-buttons");
                 btnGroup.innerHTML = "";
@@ -567,47 +1187,34 @@
                 btnGroup.style.display = "flex";
             }
             else if (player.level >= 70 && player.tier === 2) {
-                const tree3rd = {
-                    "狂戰士": "十字軍", "槍騎兵": "龍騎士", "見習騎士": "騎士",
-                    "巫師(火毒)": "魔導士(火毒)", "巫師(冰雷)": "魔導士(冰雷)", "僧侶": "祭司",
-                    "獵人": "遊俠", "弩弓手": "狙擊手", "刺客": "暗殺者", "俠盜": "神偷",
-                    "打手": "格鬥家", "槍手": "神槍手"
-                };
+                const tree3rd = { "狂戰士": "十字軍", "見習騎士": "騎士", "槍騎兵": "龍騎士", "巫師(火毒)": "魔導士(火毒)", "巫師(冰雷)": "魔導士(冰雷)", "僧侶": "祭司", "獵人": "遊俠", "弩弓手": "狙擊手", "刺客": "暗殺者", "俠盜": "神偷" };
                 player.job = tree3rd[player.job] || player.job;
                 player.tier = 3;
                 addLog(`\n⚡ [三轉覺醒] 通過長老試煉！覺醒為三轉職業：【${player.job}】！`, "log-advance");
                 updateUI();
+                triggerSpecialAnimation("恭喜三轉成功啦!", `成功覺醒為三轉職業：【${player.job}】！`, "adv-border", 4000);
             }
             else if (player.level >= 120 && player.tier === 3) {
-                const tree4th = {
-                    "十字軍": "英雄", "龍騎士": "黑騎士", "騎士": "聖騎士",
-                    "魔導士(火毒)": "大魔導士(火毒)", "魔導士(冰雷)": "大魔導士(冰雷)", "祭司": "主教",
-                    "遊俠": "箭神", "狙擊手": "神射手", "暗殺者": "夜使者", "神偷": "暗影神偷",
-                    "格鬥家": "拳霸", "神槍手": "槍神"
-                };
+                const tree4th = { "十字軍": "英雄", "騎士": "聖騎士", "龍騎士": "黑騎士", "魔導士(火毒)": "大魔導士(火毒)", "魔導士(冰雷)": "大魔導士(冰雷)", "祭司": "主教", "遊俠": "箭神", "狙擊手": "神射手", "暗殺者": "夜使者", "神偷": "暗影神偷" };
                 player.job = tree4th[player.job] || player.job;
                 player.tier = 4;
-                addLog(`\n👑👑👑 [四轉神話巔峰] 踏入傳奇境界！終極覺醒為：【${player.job}】！`, "log-advance");
+                addLog(`\n👑👑👑 [四轉神話巔峰] 終極覺醒為：【${player.job}】！全新組隊突襲 BOSS 系統正式開啟！可以使用模式切換按鈕進行遠征！`, "log-advance");
                 updateUI();
+                triggerSpecialAnimation("恭喜四轉成功啦!", `終極覺醒為傳奇四轉職業：【${player.job}】！`, "adv-border", 5000);
             }
         }
 
         function choose1stJob(jobName, mainType) {
-            player.job = jobName;
-            player.main_type = mainType;
-            player.tier = 1;
-            isWaitingForJobChoice = false;
-            addLog(`🎉 成功轉職成為【${player.job}】！技能威力大幅提升！`, "log-advance");
+            player.job = jobName; player.main_type = mainType; player.tier = 1; isWaitingForJobChoice = false;
             document.getElementById("job-advancement-buttons").style.display = "none";
+            triggerSpecialAnimation("恭喜一轉成功啦!", `轉職成功！踏上【${player.job}】的冒險之路！`, "adv-border", 3500);
             loadStage();
         }
 
         function choose2ndJob(jobName) {
-            player.job = jobName;
-            player.tier = 2;
-            isWaitingForJobChoice = false;
-            addLog(`✨✨ 轉職成功！你正式成為了偉大的【${player.job}】！ ✨✨`, "log-advance");
+            player.job = jobName; player.tier = 2; isWaitingForJobChoice = false;
             document.getElementById("job-advancement-buttons").style.display = "none";
+            triggerSpecialAnimation("二轉成功！商業解鎖！", `成為【${player.job}】！獲得市場經商特權！`, "adv-border", 3500);
             loadStage();
         }
 
@@ -615,23 +1222,114 @@
             document.getElementById("battle-buttons").style.display = "none";
             document.getElementById("pq-buttons").style.display = "none";
             document.getElementById("job-advancement-buttons").style.display = "none";
+            document.getElementById("boss-raid-buttons").style.display = "none";
         }
 
         function updateUI() {
             document.getElementById("p-name").innerText = player.name;
             document.getElementById("p-job").innerText = player.job;
             document.getElementById("p-level").innerText = "Lv." + player.level;
-            
+            document.getElementById("p-meso").innerText = player.meso.toLocaleString() + " 楓幣";
+
+            document.getElementById("p-potions").innerText = player.potions + " 瓶";
+
+            let eqText = `★${player.eq_level} `;
+            if (player.eq_level === 0) eqText += "(新手服飾)";
+            else if (player.eq_level > 0 && player.eq_level <= 5) eqText += "(維多利亞普通裝)";
+            else if (player.eq_level > 5 && player.eq_level <= 12) eqText += "(玩具城限量珍藏裝)";
+            else if (player.eq_level > 12 && player.eq_level <= 20) eqText += "(靈藥幻境仙人法袍)";
+            else if (player.eq_level > 20 && player.eq_level <= 29) eqText += "(時間神殿永恆套裝)";
+            else if (player.eq_level === 30) eqText += "(✨外星科技究極神話頂裝)";
+            document.getElementById("p-eq-level").innerText = eqText;
+
+            const gambleBtn = document.getElementById("btn-merchant-gamble");
+            if (player.tier >= 2 && player.meso >= 500000) {
+                gambleBtn.disabled = false; gambleBtn.innerText = "🏪 自由市場低買高賣 (投資)";
+            } else if (player.tier >= 2 && player.meso < 500000) {
+                gambleBtn.disabled = true; gambleBtn.innerText = "🏪 做生意 (本金不足 50 萬)";
+            } else {
+                gambleBtn.disabled = true; gambleBtn.innerText = "🏪 做生意 (二轉Lv.30開放)";
+            }
+
+            const gachaponBtn = document.getElementById("btn-gachapon-gamble");
+            if (player.tier >= 2 && player.meso >= 5000000) {
+                gachaponBtn.disabled = false; gachaponBtn.innerText = "🎲 購買轉蛋券 (500萬)";
+            } else {
+                gachaponBtn.disabled = true; gachaponBtn.innerText = "🎲 轉蛋機 (二轉開放/需500萬)";
+            }
+
+            const upgradeBtn = document.getElementById("btn-upgrade-eq");
+            if (player.eq_level >= 30) {
+                upgradeBtn.disabled = true; upgradeBtn.innerText = "🛠️ 裝備已達最高星級 (★30頂級)";
+            } else {
+                let cost = getUpgradeCost();
+                upgradeBtn.innerText = `🛠️ 衝星至 ★${player.eq_level + 1} (需 ${(cost / 10000).toLocaleString()}萬)`;
+                upgradeBtn.disabled = (player.meso >= cost) ? false : true;
+            }
+
+            let potCost = getPotionCost();
+            const potBtn = document.getElementById("btn-buy-potion");
+            if (potBtn) {
+                potBtn.innerText = `🧪 補給 200 瓶藥水 (需 ${potCost.toLocaleString()})`;
+                potBtn.disabled = (player.meso >= potCost) ? false : true;
+            }
+            const pqPotBtn = document.getElementById("btn-pq-buy-potion");
+            if (pqPotBtn) {
+                pqPotBtn.innerText = `🧪 補給 200 瓶藥水 (需 ${potCost.toLocaleString()})`;
+                pqPotBtn.disabled = (player.meso >= potCost) ? false : true;
+            }
+
+            let trainCost = getPartyTrainCost();
+            let multi = getPartyTrainExpMultiplier();
+            const trainBtn = document.getElementById("btn-party-train");
+            if (trainBtn) {
+                trainBtn.innerText = `❄️ 買雪效率團練 [${multi.toFixed(1)}倍] (${(trainCost / 10000).toLocaleString()}萬)`;
+                trainBtn.disabled = (player.meso >= trainCost && player.potions >= 5) ? false : true;
+            }
+
+            const attackBtn = document.getElementById("btn-attack");
+            if (attackBtn) {
+                attackBtn.disabled = (player.potions >= 1) ? false : true;
+            }
+
+            const bossGroup = document.getElementById("boss-raid-buttons");
+            if (player.level >= 120 && currentGameplayMode === "boss") {
+                bossGroup.innerHTML = "";
+                let hasAnyBoss = false;
+
+                bossRaids.forEach(boss => {
+                    if (player.level >= boss.req_lv) {
+                        hasAnyBoss = true;
+                        let btn = document.createElement("button");
+                        btn.className = "btn-boss";
+                        btn.innerText = `👹 組隊突襲：${boss.name}`;
+                        btn.onclick = () => raidBoss(boss.name);
+                        bossGroup.appendChild(btn);
+                    }
+                });
+
+                if (hasAnyBoss) {
+                    bossGroup.style.display = "flex";
+                } else {
+                    bossGroup.style.display = "none";
+                }
+            } else {
+                bossGroup.style.display = "none";
+            }
+
             let stage = stages[currentStageIndex];
-            if (stage) {
+            if (stage && currentGameplayMode === "train") {
                 document.getElementById("p-map").innerText = stage.map_name;
+            } else if (currentGameplayMode === "boss") {
+                document.getElementById("p-map").innerText = "遠征隊大廳 (突襲挑戰中)";
             }
 
             let pct = (player.exp / player.max_exp) * 100;
             if (pct > 100) pct = 100;
             document.getElementById("p-exp-bar").style.width = pct + "%";
-            document.getElementById("p-exp-text").innerText = `${player.exp} / ${player.max_exp} (${Math.floor(pct)}%)`;
+            document.getElementById("p-exp-text").innerText = `${player.exp.toLocaleString()} / ${player.max_exp.toLocaleString()} (${Math.floor(pct)}%)`;
         }
     </script>
 </body>
+
 </html>
